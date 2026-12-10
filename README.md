@@ -1,5 +1,7 @@
 # Dispatch Blog — Symfony demo for Upsun
 
+> **AWatkins version:** a personal fork of the Dispatch Blog demo.
+
 A small Symfony 7 application that simulates the **Dispatch** blog: an index of
 articles and individual article pages. Articles are authored as **Markdown files
 committed to this repository** — there is no database and no admin. It exists as
