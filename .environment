@@ -1,0 +1,8 @@
+# Sourced by Upsun at runtime, before the app starts.
+#
+# Symfony reads its kernel secret from APP_SECRET. .env leaves it empty, and
+# .env.dev only applies in dev, so in production the value must come from the
+# environment. The Symfony Cloud configurator normally sets it; this fallback
+# keeps the secret from ever being empty by using the project's entropy, a
+# random value unique to each Upsun project.
+export APP_SECRET="${APP_SECRET:-$PLATFORM_PROJECT_ENTROPY}"
