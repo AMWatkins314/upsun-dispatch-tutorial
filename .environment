@@ -10,7 +10,15 @@
 # production and each preview environment get different secrets and values
 # signed in one environment do not verify in another.
 if [ -z "${APP_SECRET:-}" ] && [ -n "${PLATFORM_PROJECT_ENTROPY:-}" ]; then
-    APP_SECRET="$(printf '%s:%s' "$PLATFORM_PROJECT_ENTROPY" "${PLATFORM_ENVIRONMENT:-}" | sha256sum | cut -d' ' -f1)"
-    # If hashing failed for any reason, fall back to the raw entropy.
-    export APP_SECRET="${APP_SECRET:-$PLATFORM_PROJECT_ENTROPY}"
+    APP_SECRET="$(printf '%s:%s' "$PLATFORM_PROJECT_ENTROPY" "${PLATFORM_ENVIRONMENT:-}" | sha256sum 2>/dev/null | cut -d' ' -f1)"
+    # sha256sum should always exist, but PHP is guaranteed in this container.
+    if [ -z "$APP_SECRET" ]; then
+        APP_SECRET="$(php -r 'echo hash("sha256", $argv[1]);' -- "$PLATFORM_PROJECT_ENTROPY:${PLATFORM_ENVIRONMENT:-}" 2>/dev/null)"
+    fi
+    # Last resort: never leave the secret empty, but say that it is shared.
+    if [ -z "$APP_SECRET" ]; then
+        echo "WARNING: could not derive a per-environment APP_SECRET; using the project-wide entropy" >&2
+        APP_SECRET="$PLATFORM_PROJECT_ENTROPY"
+    fi
+    export APP_SECRET
 fi
