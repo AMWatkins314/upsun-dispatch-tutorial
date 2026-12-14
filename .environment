@@ -3,7 +3,8 @@
 # Symfony reads its kernel secret from APP_SECRET. .env leaves it empty, and
 # .env.dev only applies in dev, so in production the value must come from the
 # environment. The Symfony Cloud configurator normally sets it; this fallback
-# keeps the secret from ever being empty.
+# fills it in when it is missing. Upsun always sets PLATFORM_PROJECT_ENTROPY at
+# runtime; if that were ever empty too, APP_SECRET would stay empty.
 #
 # The fallback derives a per-environment secret from the project's entropy (a
 # random value unique to each Upsun project) and the environment name, so
@@ -15,7 +16,7 @@ if [ -z "${APP_SECRET:-}" ] && [ -n "${PLATFORM_PROJECT_ENTROPY:-}" ]; then
     if [ -z "$APP_SECRET" ]; then
         APP_SECRET="$(php -r 'echo hash("sha256", $argv[1]);' -- "$PLATFORM_PROJECT_ENTROPY:${PLATFORM_ENVIRONMENT:-}" 2>/dev/null)"
     fi
-    # Last resort: never leave the secret empty, but say that it is shared.
+    # Last resort: use the shared project entropy, and say so.
     if [ -z "$APP_SECRET" ]; then
         echo "WARNING: could not derive a per-environment APP_SECRET; using the project-wide entropy" >&2
         APP_SECRET="$PLATFORM_PROJECT_ENTROPY"
