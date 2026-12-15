@@ -21,10 +21,10 @@ module.exports = {
         },
         brand: {
           blue: '#0050FF',  // primary accent
+          'blue-light': '#8AB0FF', // blue for text on dark backgrounds (AAA on the hero gradient)
           lime: '#E6FB66',  // signature highlight
           violet: '#6D5BFF',
           pink: '#FF4D8D',
-          hotpink: '#FF69B4', // header headline text
         },
         slatey: {
           50: '#F7F8FA',

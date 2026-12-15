@@ -6,7 +6,7 @@
 {% block body %}
     {% set accent = {
         'AI Engineering': 'text-brand-violet',
-        'Platform Engineering': 'text-brand-blue',
+        'Platform Engineering': 'text-brand-blue-light',
         'Cloud Economics': 'text-[#9bb800]',
         'Architecture': 'text-brand-pink',
     }[article.category]|default('text-slatey-400') %}
@@ -24,7 +24,7 @@
             </div>
 
             <span class="mt-12 block text-xs font-semibold uppercase tracking-wide {{ accent }}">{{ article.category }}</span>
-            <h1 class="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-tight text-brand-hotpink sm:text-5xl">
+            <h1 class="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-tight text-brand-blue-light sm:text-5xl">
                 {{ article.title }}
             </h1>
             <p class="mt-5 text-lg leading-relaxed text-white/60">{{ article.description }}</p>
